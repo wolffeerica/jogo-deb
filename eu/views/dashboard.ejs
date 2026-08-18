@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="UTF-8"><title>Área do Usuário</title></head>
+<body>
+    <h2>Painel do Usuário: <%= user.username %></h2>
+    <a href="/logout">Sair</a>
+    <hr>
+    <% if (user.role === 'admin' || isValid) { %>
+        <p style="color:green;">Licença Ativa!</p>
+        <a href="/download"><button>Baixar Arquivo (.deb)</button></a>
+    <% } else { %>
+        <p style="color:red;">Sua licença expirou.</p>
+    <% } %>
+</body>
+</html>

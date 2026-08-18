@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="UTF-8"><title>Painel Admin</title></head>
+<body>
+    <h2>Painel Administrativo</h2>
+    <a href="/logout">Sair</a>
+    <hr>
+    <h3>Criar Usuário</h3>
+    <form action="/admin/create-user" method="POST">
+        <input type="text" name="username" placeholder="Usuário" required>
+        <input type="password" name="password" placeholder="Senha" required>
+        <input type="number" name="days" placeholder="Dias de Acesso" required>
+        <button type="submit">Criar</button>
+    </form>
+    <hr>
+    <h3>Usuários Cadastrados</h3>
+    <table border="1">
+        <tr><th>ID</th><th>Usuário</th><th>Expiração</th><th>Adicionar Dias</th></tr>
+        <% users.forEach(u => { %>
+            <tr>
+                <td><%= u.id %></td>
+                <td><%= u.username %></td>
+                <td><%= u.expiration_date ? new Date(u.expiration_date).toLocaleString('pt-BR') : 'Expirado' %></td>
+                <td>
+                    <form action="/admin/add-days" method="POST">
+                        <input type="hidden" name="userId" value="<%= u.id %>">
+                        <input type="number" name="days" placeholder="Dias" required style="width:60px;">
+                        <button type="submit">+</button>
+                    </form>
+                </td>
+            </tr>
+        <% }); %>
+    </table>
+</body>
+</html>
